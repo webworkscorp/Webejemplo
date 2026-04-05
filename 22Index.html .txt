@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Joyería - Elegancia y Brillo</title>
+    <style>
+        /* Estilos Generales */
+        :root {
+            --dorado: #d4af37;
+            --dorado-oscuro: #b8860b;
+            --negro: #1a1a1a;
+            --blanco: #ffffff;
+            --gris-claro: #f4f4f4;
+            --fuente-serif: 'Playfair Display', serif;
+            --fuente-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-sans);
+            background-color: var(--blanco);
+            color: var(--negro);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        nav {
+            background-color: var(--negro);
+            color: var(--blanco);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: var(--dorado);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dorado);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primario {
+            background-color: var(--dorado);
+            color: var(--negro);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .btn-primario:hover {
+            background-color: var(--dorado-oscuro);
+        }
+
+        /* Categorías y Productos */
+        .seccion {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .titulo-seccion h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .titulo-seccion h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background-color: var(--dorado);
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .producto-card {
+            background: var(--blanco);
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .producto-imagen {
+            width: 100%;
+            height: 300px;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .producto-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .producto-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .precio {
+            color: var(--dorado-oscuro);
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .btn-comprar {
+            border: 1px solid var(--negro);
+            padding: 8px 20px;
+            background: transparent;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: var(--negro);
+            color: var(--blanco);
+        }
+
+        /* Beneficios */
+        .beneficios {
+            background-color: var(--gris-claro);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .beneficio-item {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem;
+        }
+
+        .beneficio-item h4 {
+            color: var(--dorado-oscuro);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--negro);
+            color: #888;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            color: var(--blanco);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .social-links {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--blanco);
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .nav-links {
+                display: none; /* Simplificado para móviles */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="logo">Aura</div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#coleccion">Colección</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <h1>ELEGANCIA ETERNA</h1>
+        <p>Descubre nuestra colección exclusiva de joyas artesanales diseñadas para brillar en tus momentos más especiales.</p>
+        <a href="#coleccion" class="btn-primario">Ver Colección</a>
+    </section>
+
+    <!-- Beneficios Rápidos -->
+    <div class="beneficios">
+        <div class="beneficio-item">
+            <h4>Envío Asegurado</h4>
+            <p>Protegemos tu inversión hasta la puerta de tu casa.</p>
+        </div>
+        <div class="beneficio-item">
+            <h4>Oro de 18K</h4>
+            <p>Certificación de pureza en todas nuestras piezas metálicas.</p>
+        </div>
+        <div class="beneficio-item">
+            <h4>Diseño Único</h4>
+            <p>Cada pieza es una obra de arte creada por maestros joyeros.</p>
+        </div>
+    </div>
+
+    <!-- Catálogo de Productos -->
+    <section class="seccion" id="coleccion">
+        <div class="titulo-seccion">
+            <h2>Nuestra Selección</h2>
+        </div>
+
+        <div class="grid-productos">
+            <!-- Producto 1 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3f41e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Anillo de Compromiso Diamante">
+                </div>
+                <div class="producto-info">
+                    <h3>Anillo "Eternidad"</h3>
+                    <p>Diamante central de 1ct en oro blanco.</p>
+                    <span class="precio">$2,499.00</span>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <img src="https://images.unsplash.com/photo-1599643478123-55d410b8256b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Collar de Perlas">
+                </div>
+                <div class="producto-info">
+                    <h3>Collar Aurora Boreal</h3>
+                    <p>Perlas cultivadas con cierre de oro rosa.</p>
+                    <span class="precio">$850.00</span>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <img src="https://images.unsplash.com/photo-1535633302704-b02f4fad9382?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Reloj de Lujo">
+                </div>
+                <div class="producto-info">
+                    <h3>Reloj Cronos Gold</h3>
+                    <p>Movimiento suizo y acabados en oro amarillo.</p>
+                    <span class="precio">$3,120.00</span>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <img src="https://images.unsplash.com/photo-1630030532634-217019d8321e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Pendientes Esmeralda">
+                </div>
+                <div class="producto-info">
+                    <h3>Pendientes Gota Verde</h3>
+                    <p>Esmeraldas naturales talladas a mano.</p>
+                    <span class="precio">$1,200.00</span>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Pulsera de Oro">
+                </div>
+                <div class="producto-info">
+                    <h3>Brazalete Infinito</h3>
+                    <p>Oro sólido de 18K con grabado personalizado.</p>
+                    <span class="precio">$950.00</span>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Anillo de Zafiro">
+                </div>
+                <div class="producto-info">
+                    <h3>Anillo Noche Azul</h3>
+                    <p>Zafiro azul profundo rodeado de brillantes.</p>
+                    <span class="precio">$1,850.00</span>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <span class="footer-logo">AURA JOYERÍA</span>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Pinterest</a>
+        </div>
+        <p>Calle del Lujo 123, Madrid, España</p>
+        <p class="copyright">&copy; 2024 Aura Joyería. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
+
